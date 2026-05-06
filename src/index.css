@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* offset for sticky header on anchor jumps */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: theme("colors.ink.700");
+    background: theme("colors.surface.0");
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: theme("colors.ink.900");
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: theme("colors.brand.soft");
+    color: theme("colors.brand.ink");
+  }
+
+  /* Global focus ring — works on all interactive elements */
+  :focus-visible {
+    outline: 2px solid theme("colors.brand.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* On dark backgrounds, focus ring should be light */
+  .on-dark :focus-visible {
+    outline-color: theme("colors.brand.soft");
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-4 md:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-block text-[12px] font-semibold uppercase tracking-[0.14em] text-brand;
+  }
+  .eyebrow-on-dark {
+    @apply inline-block text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-soft;
+  }
+  .eyebrow-on-warm {
+    @apply inline-block text-[12px] font-semibold uppercase tracking-[0.14em] text-warm-accent;
+  }
+
+  .prose-readable {
+    @apply max-w-prose text-[17px] leading-[1.7] text-ink-600;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-md;
+  }
+
+  /* Buttons — single source of truth */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-md transition-colors duration-150;
+  }
+  .btn-md { @apply px-5 py-3 text-[15px]; }
+  .btn-sm { @apply px-4 py-2.5 text-[14px]; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-hover shadow-sm; }
+  .btn-secondary { @apply btn border-2 border-brand text-brand hover:bg-brand-soft/40; }
+  .btn-ghost-light { @apply btn border-2 border-white/30 text-white hover:border-white/60; }
+  .btn-on-dark { @apply btn bg-white text-ink-900 hover:bg-brand-soft; }
+
+  /* Cards */
+  .card {
+    @apply bg-white border border-ink-200 rounded-md;
+  }
+  .card-clickable {
+    @apply card transition-all duration-200 ease-standard;
+  }
+  .card-clickable:hover {
+    @apply shadow-md -translate-y-0.5;
+  }
+
+  /* Subtle scroll-reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 400ms cubic-bezier(.3,0,0,1), transform 400ms cubic-bezier(.3,0,0,1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
